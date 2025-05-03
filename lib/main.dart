@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:test_ii/app_theme.dart';
 import 'package:test_ii/auth/login_screen.dart';
+import 'package:test_ii/auth/register_screen.dart';
 
 void main() {
   runApp( EventlyApp());
@@ -14,6 +15,7 @@ class EventlyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       routes: {
         LoginScreen.routedNamed:(_)=>LoginScreen(),
+         RegisterScreen.routedNamed:(_)=>RegisterScreen(),
 
       },
       initialRoute: LoginScreen.routedNamed,
