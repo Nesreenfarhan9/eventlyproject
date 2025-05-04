@@ -4,7 +4,7 @@ import 'package:test_ii/widgets/default_elevated_button.dart';
 import 'package:test_ii/widgets/default_text_form_field.dart';
 
 class RegisterScreen extends StatefulWidget {
-  static const String routedNamed = "/register";
+  static const String routeNamed = "/register";
 
   @override
   State<RegisterScreen> createState() => _RegisterScreenState();
@@ -86,7 +86,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       TextButton(
-                        onPressed: () => Navigator.of(context).pushNamed(LoginScreen.routedNamed),
+                        onPressed: () => Navigator.of(context).pushNamed(LoginScreen.routeNamed),
                         child: Text("Login"),
                       ),
                     ],

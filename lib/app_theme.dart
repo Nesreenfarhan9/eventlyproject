@@ -46,6 +46,11 @@ class AppTheme {
         ),
       ),
     ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: primary,
+      type: BottomNavigationBarType.fixed,
+      selectedItemColor: white,
+      unselectedItemColor: white),
     textTheme: TextTheme(
       labelSmall:TextStyle(fontSize: 10, fontWeight: FontWeight.w400,color:dark),
       bodySmall:TextStyle(fontSize: 12, fontWeight: FontWeight.w400,color:dark),
@@ -60,6 +65,11 @@ class AppTheme {
         textStyle: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,fontStyle: FontStyle.italic,decoration:TextDecoration.underline ),
       ),
     ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: primary,
+      foregroundColor: white,
+      shape: CircleBorder(side: BorderSide(width: 5,color: white))
+      )
   );
 
   static ThemeData darkTheme = ThemeData();
