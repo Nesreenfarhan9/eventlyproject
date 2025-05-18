@@ -12,7 +12,7 @@ class EventItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           child: Image.asset("assets/images/sport.png",
           width: double.infinity,
-          height: screenSize.height*0.23,
+          height: screenSize.height*0.25,
           fit: BoxFit.fill,
           ),
         ),

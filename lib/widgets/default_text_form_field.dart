@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:test_ii/app_theme.dart';
 
 class DefaultTextFormField extends StatefulWidget {
-  TextEditingController controller;
   String hintText;
+  TextEditingController? controller;
+
   String? prefixIconImageNamed;
   String? Function(String?)? validator;
+  void Function(String)? onchanged;
   bool isPassword;
-  DefaultTextFormField({super.key, 
-    required this.controller,
+  DefaultTextFormField({
     required this.hintText,
+    this.controller,
     this.prefixIconImageNamed,
     this.validator,
+    this.onchanged,
     this.isPassword = false,
   });
 
@@ -25,6 +29,7 @@ class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,
+      onChanged: widget.onchanged,
       decoration: InputDecoration(
         hintText: widget.hintText,
         prefixIcon: SvgPicture.asset(
@@ -32,6 +37,7 @@ class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
           height: 24,
           width: 24,
           fit: BoxFit.scaleDown,
+          colorFilter: ColorFilter.mode(AppTheme.gray, BlendMode.srcIn),
         ),
         suffixIcon:
             widget.isPassword
