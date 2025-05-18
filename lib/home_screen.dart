@@ -9,6 +9,8 @@ import 'package:test_ii/nav_bar_item.dart';
 class HomeScreen extends StatefulWidget {
   static const String routeNamed = "/home";
 
+  const HomeScreen({super.key});
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -17,8 +19,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
   List<Widget> tabs = [
     HomeTab(),
-    FavoriteTab(),
     MapsTab(),
+    FavoriteTab(),
     ProfileTab()
   ];
   @override

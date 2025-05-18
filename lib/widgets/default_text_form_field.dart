@@ -7,7 +7,7 @@ class DefaultTextFormField extends StatefulWidget {
   String? prefixIconImageNamed;
   String? Function(String?)? validator;
   bool isPassword;
-  DefaultTextFormField({
+  DefaultTextFormField({super.key, 
     required this.controller,
     required this.hintText,
     this.prefixIconImageNamed,
@@ -21,6 +21,7 @@ class DefaultTextFormField extends StatefulWidget {
 
 class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
   late bool isObscure = widget.isPassword;
+  @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: widget.controller,

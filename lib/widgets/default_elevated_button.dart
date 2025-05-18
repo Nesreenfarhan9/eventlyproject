@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class DefaultElevatedButton extends StatelessWidget {
   String lable;
   VoidCallback onpressed;
-  DefaultElevatedButton({required this.lable, required this.onpressed});
+  DefaultElevatedButton({super.key, required this.lable, required this.onpressed});
 
   @override
   Widget build(BuildContext context) {

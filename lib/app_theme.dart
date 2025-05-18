@@ -57,6 +57,7 @@ class AppTheme {
       bodyMedium:TextStyle(fontSize: 14, fontWeight: FontWeight.w400,color:dark),
       bodyLarge:TextStyle(fontSize: 16, fontWeight: FontWeight.w500,color:dark),
       titleLarge:TextStyle(fontSize: 20, fontWeight: FontWeight.w500,color:white),
+      displayMedium:TextStyle(fontSize: 24, fontWeight: FontWeight.bold,color:white),
     
     ),
     textButtonTheme: TextButtonThemeData(

@@ -9,6 +9,8 @@ void main() {
 }
 
 class EventlyApp extends StatelessWidget {
+  const EventlyApp({super.key});
+
 
   @override
   Widget build(BuildContext context) {

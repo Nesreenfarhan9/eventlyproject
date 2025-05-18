@@ -6,6 +6,8 @@ import 'package:test_ii/widgets/default_text_form_field.dart';
 class LoginScreen extends StatefulWidget {
   static const String routeNamed = "/login";
 
+  const LoginScreen({super.key});
+
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }

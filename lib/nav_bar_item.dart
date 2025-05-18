@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class NavBarItem extends StatelessWidget {
   String imageName;
-  NavBarItem({required this.imageName});
+  NavBarItem({super.key, required this.imageName});
 
   @override
   Widget build(BuildContext context) {
