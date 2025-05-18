@@ -32,6 +32,7 @@ class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
       onChanged: widget.onchanged,
       decoration: InputDecoration(
         hintText: widget.hintText,
+        
         prefixIcon: SvgPicture.asset(
           "assets/icons/${widget.prefixIconImageNamed}.svg",
           height: 24,
