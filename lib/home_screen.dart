@@ -4,6 +4,7 @@ import 'package:test_ii/Tabs/home/home_tab.dart';
 import 'package:test_ii/Tabs/maps/maps_tab.dart';
 import 'package:test_ii/Tabs/profile/profile_tab.dart';
 import 'package:test_ii/app_theme.dart';
+import 'package:test_ii/create_event_screen.dart';
 import 'package:test_ii/nav_bar_item.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -17,17 +18,11 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
-  List<Widget> tabs = [
-    HomeTab(),
-    MapsTab(),
-    FavoriteTab(),
-    ProfileTab()
-  ];
+  List<Widget> tabs = [HomeTab(), MapsTab(), FavoriteTab(), ProfileTab()];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:tabs[currentIndex],
-
+      body: tabs[currentIndex],
 
       bottomNavigationBar: BottomAppBar(
         notchMargin: 4,
@@ -66,8 +61,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(onPressed: (){},child: Icon(Icons.add,size: 40,),),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.of(context).pushNamed(CreateEventScreen.routeNamed);
+        },
+        child: Icon(Icons.add, size: 40),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
   }
 }

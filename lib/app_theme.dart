@@ -15,7 +15,7 @@ class AppTheme {
       backgroundColor: backgroundlight,
       foregroundColor: primary,
       centerTitle: true,
-      titleTextStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      titleTextStyle: TextStyle(fontSize: 22, fontWeight: FontWeight.w500,color: primary),
     ),
     scaffoldBackgroundColor: backgroundlight,
     inputDecorationTheme: InputDecorationTheme(

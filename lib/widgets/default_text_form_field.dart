@@ -10,6 +10,7 @@ class DefaultTextFormField extends StatefulWidget {
   String? Function(String?)? validator;
   void Function(String)? onchanged;
   bool isPassword;
+  int maxLines;
   DefaultTextFormField({
     required this.hintText,
     this.controller,
@@ -17,6 +18,7 @@ class DefaultTextFormField extends StatefulWidget {
     this.validator,
     this.onchanged,
     this.isPassword = false,
+     this.maxLines=1
   });
 
   @override
@@ -33,13 +35,17 @@ class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
       decoration: InputDecoration(
         hintText: widget.hintText,
         
-        prefixIcon: SvgPicture.asset(
-          "assets/icons/${widget.prefixIconImageNamed}.svg",
-          height: 24,
-          width: 24,
-          fit: BoxFit.scaleDown,
-          colorFilter: ColorFilter.mode(AppTheme.gray, BlendMode.srcIn),
-        ),
+        prefixIcon:  widget.prefixIconImageNamed != null
+        ? Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: SvgPicture.asset(
+            "assets/icons/${widget.prefixIconImageNamed}.svg",
+            height: 24,
+            width: 24,
+            fit: BoxFit.scaleDown,
+            colorFilter: ColorFilter.mode(AppTheme.gray, BlendMode.srcIn),
+          ),
+        ):null,
         suffixIcon:
             widget.isPassword
                 ? IconButton(
@@ -57,6 +63,7 @@ class _DefaultTextFormFieldState extends State<DefaultTextFormField> {
       ),
       obscureText: isObscure,
       validator: widget.validator,
+      maxLines:widget.maxLines ,
       autovalidateMode: AutovalidateMode.onUserInteraction,
     );
   }

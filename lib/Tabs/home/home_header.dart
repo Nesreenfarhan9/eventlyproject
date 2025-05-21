@@ -42,6 +42,7 @@ class _HomeHeaderState extends State<HomeHeader> {
                 indicatorColor: Colors.transparent,
                 dividerColor: Colors.transparent,
                 tabAlignment: TabAlignment.start,
+                labelPadding: EdgeInsets.symmetric(horizontal: 10),
                 onTap: (index){
                   currentIndex=index;
                   setState(() {
@@ -56,7 +57,14 @@ class _HomeHeaderState extends State<HomeHeader> {
                         category: category, 
                         isSelected:
                          currentIndex==
-                         Category.categories.indexOf(category)),
+                         Category.categories.indexOf(category,
+                         
+                      ),
+                      selectedBackgroundColor:AppTheme.white ,
+                      selectedForgroundColor:AppTheme.primary ,
+                      unSelectedForegroundColor:AppTheme.white ,
+                      
+                      ),
                     ).toList(),
               ),
             ),

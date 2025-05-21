@@ -10,7 +10,7 @@ class EventItem extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
-          child: Image.asset("assets/images/sport.png",
+          child: Image.asset("assets/images/Sport.png",
           width: double.infinity,
           height: screenSize.height*0.25,
           fit: BoxFit.fill,
