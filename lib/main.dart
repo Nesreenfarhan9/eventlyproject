@@ -1,10 +1,12 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:test_ii/app_theme.dart';
 import 'package:test_ii/auth/login_screen.dart';
 import 'package:test_ii/auth/register_screen.dart';
 import 'package:test_ii/create_event_screen.dart';
 import 'package:test_ii/home_screen.dart';
+import 'package:test_ii/provider/event_provider.dart';
 
   Future<void>main()async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,7 +14,9 @@ import 'package:test_ii/home_screen.dart';
  
   );
 
-  runApp( EventlyApp());
+  runApp( ChangeNotifierProvider(
+    create: (context) => EventsProvider(),
+    child: EventlyApp()));
 }
 
 class EventlyApp extends StatelessWidget {

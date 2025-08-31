@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:test_ii/Tabs/home/tabs_items.dart';
 import 'package:test_ii/app_theme.dart';
 import 'package:test_ii/firebase_service.dart';
 import 'package:test_ii/models/category.dart';
 import 'package:test_ii/models/event.dart';
+import 'package:test_ii/provider/event_provider.dart';
 import 'package:test_ii/widgets/default_elevated_button.dart';
 import 'package:test_ii/widgets/default_text_form_field.dart';
 
@@ -64,7 +66,8 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                   Category.categories
                       .map(
                         (category) => TabsItems(
-                          category: category,
+                          label: category.name,
+                          icon: category.icon,
                           isSelected:
                               currentIndex ==
                               Category.categories.indexOf(category),
@@ -121,17 +124,19 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                             width: 24,
                             fit: BoxFit.scaleDown,
                           ),
-                  
+
                           SizedBox(width: 8),
                           Text("Event Date", style: textTheme.bodyLarge),
                           Spacer(),
-                  
+
                           InkWell(
                             onTap: () async {
                               DateTime? date = await showDatePicker(
                                 context: context,
                                 firstDate: DateTime.now(),
-                                lastDate: DateTime.now().add(Duration(days: 365)),
+                                lastDate: DateTime.now().add(
+                                  Duration(days: 365),
+                                ),
                                 initialDate: selectedDate,
                                 initialEntryMode:
                                     DatePickerEntryMode.calendarOnly,
@@ -161,11 +166,11 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                             width: 24,
                             fit: BoxFit.scaleDown,
                           ),
-                  
+
                           SizedBox(width: 8),
                           Text("Event Time", style: textTheme.bodyLarge),
                           Spacer(),
-                  
+
                           InkWell(
                             onTap: () async {
                               TimeOfDay? time = await showTimePicker(
@@ -177,7 +182,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                                 setState(() {});
                               }
                             },
-                  
+
                             child: Text(
                               selectedTime == null
                                   ? "Choose Time"
@@ -190,7 +195,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
                         ],
                       ),
                       SizedBox(height: 20),
-                  
+
                       DefaultElevatedButton(
                         lable: "Add Event",
                         onpressed: createEvent,
@@ -224,7 +229,14 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
         description: descriptionController.text,
         dateTime: dateTime,
       );
-      FirebaseService.addEventToFirestore(event);
+      FirebaseService.addEventToFirestore(event)
+          .then((_) {
+            Provider.of<EventsProvider>(context,listen: false).getEvent();
+            Navigator.of(context).pop();
+          })
+          .catchError((_) {
+            print("failed to creaye event");
+          });
     }
   }
 }

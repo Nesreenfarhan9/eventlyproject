@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:test_ii/app_theme.dart';
-import 'package:test_ii/models/category.dart';
+
 
 class TabsItems extends StatelessWidget {
   TabsItems({
-    required this.category,
+    required this.label,
+    required this.icon,
     required this.isSelected,
     required this.selectedBackgroundColor,
     required this.selectedForgroundColor,
     required this.unSelectedForegroundColor,
   });
-  Category category;
+  String label;
+  IconData icon;
   bool isSelected;
   Color selectedBackgroundColor;
   Color selectedForgroundColor;
@@ -31,15 +32,13 @@ class TabsItems extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            category.icon,
+            icon,
             color:
-                isSelected
-                    ? selectedForgroundColor
-                    : unSelectedForegroundColor,
+                isSelected ? selectedForgroundColor : unSelectedForegroundColor,
           ),
           SizedBox(width: 8),
           Text(
-            category.name,
+            label,
             style: Theme.of(context).textTheme.bodyLarge?.copyWith(
               color:
                   isSelected

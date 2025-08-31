@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:test_ii/app_theme.dart';
+import 'package:test_ii/models/event.dart';
 
 class EventItem extends StatelessWidget {
+  Event event;
+  EventItem(this.event);
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -10,10 +15,11 @@ class EventItem extends StatelessWidget {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
-          child: Image.asset("assets/images/Sport.png",
-          width: double.infinity,
-          height: screenSize.height*0.25,
-          fit: BoxFit.fill,
+          child: Image.asset(
+            "assets/images/${event.category.imageName}.png",
+            width: double.infinity,
+            height: screenSize.height * 0.25,
+            fit: BoxFit.fill,
           ),
         ),
         Container(
@@ -27,7 +33,7 @@ class EventItem extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                "21",
+                "${event.dateTime.day}",
                 style: textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppTheme.primary,
@@ -35,7 +41,7 @@ class EventItem extends StatelessWidget {
               ),
               SizedBox(height: 4),
               Text(
-                "Nov",
+                DateFormat("MMM").format(event.dateTime),
                 style: textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppTheme.primary,
@@ -61,7 +67,7 @@ class EventItem extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    "Meeting for Updating The Development Method  ",
+                    "${event.title}",
                     style: textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),

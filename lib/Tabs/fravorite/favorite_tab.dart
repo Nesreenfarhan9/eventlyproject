@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:test_ii/widgets/default_text_form_field.dart';
-import 'package:test_ii/widgets/event_item.dart';
+
 
 class FavoriteTab extends StatelessWidget {
   const FavoriteTab({super.key});
@@ -17,7 +17,7 @@ class FavoriteTab extends StatelessWidget {
             SizedBox(height: 16),
             Expanded(
               child: ListView.separated(
-                itemBuilder: (_, index) => EventItem(),
+                itemBuilder: (_, index) =>Container(),
                 itemCount: 10,
                 separatorBuilder: (_, _) => SizedBox(height: 16),
               ),
